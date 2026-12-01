@@ -240,6 +240,12 @@ Comandos del frontend:
 
 Las URLs del frontend se pueden cambiar con variables `VITE_*` (ver `.env.example`).
 
+**Con Docker.** El backend completo se levanta con `docker compose up -d --build --wait` en
+`Backend-microservicios`; añadiendo `--profile frontend` también se construye y arranca este
+frontend (Nginx en `:3000`). Nginx hace el mismo papel que el proxy de Vite: `/api/` va al
+`apigateway` y `/oauth2/token` al `auth-server` por nombre de servicio. Detalles en el
+[README](../README.md#docker).
+
 ---
 
 ## 9. Problemas comunes

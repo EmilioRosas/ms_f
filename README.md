@@ -25,6 +25,24 @@ npm run dev
 
 `npm run typecheck` revisa los tipos y `npm run build` compila (primero `tsc`, luego Vite).
 
+## Docker
+
+El frontend se compila con Node y lo sirve Nginx (`Dockerfile`, `nginx.conf`). Nginx reenvía `/api/` al
+`apigateway` y `/oauth2/token` al `auth-server` por nombre dentro de la red de Docker, igual que el proxy de Vite.
+
+Desde `Backend-microservicios` (la carpeta `login` debe estar junto a ella), con su `.env` ya creado:
+
+```bash
+docker compose --profile frontend up -d --build --wait
+```
+
+Abrir `http://localhost:3000`. El puerto es fijo: el servidor de autorización solo registra ese origen.
+
+- Las `VITE_*` se resuelven al compilar. Para cambiar `VITE_AUTH_SERVER_URL`, `VITE_REDIRECT_URI` o
+  `VITE_POST_LOGOUT_URI` hay que reconstruir: `docker compose --profile frontend build --build-arg VITE_REDIRECT_URI=... frontend`.
+- Si el puerto 8080 está ocupado, define `GATEWAY_PORT` en el `.env` del backend. Para `npm run dev`,
+  pon el mismo puerto en `VITE_GATEWAY_URL` (`.env.local`); el proxy de Vite lo usa.
+
 ## Estructura
 
 ```
